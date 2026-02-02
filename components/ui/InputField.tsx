@@ -33,7 +33,7 @@ export default function InputField({
     <View className="mb-4">
       <Text className="text-gray-700 mb-2 font-semibold">{label}</Text>
       <View
-        className={`flex-row items-center rounded-xl px-4 h-12 border  ${
+        className={`flex-row items-center rounded-xl px-4 h-14 border  ${
           error ? "border-red-500" : "border-gray-300"
         }`}
       >

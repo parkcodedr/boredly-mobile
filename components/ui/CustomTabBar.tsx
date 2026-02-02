@@ -48,7 +48,7 @@ export default function CustomTabBar({
             >
               <View
                 className={`w-10 h-10 rounded-2xl items-center justify-center ${
-                  isFocused ? "bg-[#004B23]" : "bg-gray-100"
+                  isFocused ? "bg-[#7964FF]" : "bg-gray-100"
                 }`}
               >
                 <Ionicons
@@ -59,7 +59,7 @@ export default function CustomTabBar({
               </View>
               <Text
                 className={`text-xs ${
-                  isFocused ? "text-[#004B23]" : "text-gray-500"
+                  isFocused ? "text-[#7964FF]" : "text-gray-500"
                 }`}
               >
                 {label?.toString()}

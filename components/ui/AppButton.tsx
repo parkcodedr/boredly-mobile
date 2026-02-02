@@ -32,10 +32,10 @@ export default function AppButton({
   const baseStyles =
     "h-14 px-4 flex-row justify-center items-center rounded-xl disabled:opacity-60";
 
-  const solidStyles = "bg-[#004B23]";
-  const outlineStyles = "border border-[#004B23] bg-transparent";
+  const solidStyles = "bg-[#7964FF]";
+  const outlineStyles = "border border-[#7964FF] bg-transparent";
 
-  const textColor = variant === "outline" ? "text-[#004B23]" : "text-white";
+  const textColor = variant === "outline" ? "text-[#7964FF]" : "text-white";
   const sizeStyles =
     size === "sm" ? "h-10 px-3" : size === "lg" ? "h-16 px-5" : "h-14 px-4";
 
@@ -47,13 +47,13 @@ export default function AppButton({
         baseStyles,
         variant === "solid" ? solidStyles : outlineStyles,
         sizeStyles,
-        className
+        className,
       )}
       {...rest}
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === "outline" ? "#004B23" : "white"}
+          color={variant === "outline" ? "#7964FF" : "white"}
         />
       ) : (
         <View className="flex-row items-center space-x-2">
