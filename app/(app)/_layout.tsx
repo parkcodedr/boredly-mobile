@@ -19,7 +19,7 @@ export default function AuthRequiredLayout() {
   if (checking) {
     return (
       <View className="flex-1 justify-center items-center bg-white">
-        <ActivityIndicator size="large" color="#004B23" />
+        <ActivityIndicator size="large" color="#7964FF" />
       </View>
     );
   }

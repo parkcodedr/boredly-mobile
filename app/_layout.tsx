@@ -1,6 +1,6 @@
 "use client";
 
-
+import { toastConfig } from "@/components/ui/ToastConfig";
 import { useColorScheme } from "@/hooks/use-color-scheme.web";
 import { queryClient } from "@/lib/queryClient";
 import {
@@ -15,7 +15,6 @@ import { StatusBar } from "expo-status-bar";
 import { ActivityIndicator, View } from "react-native";
 import Toast from "react-native-toast-message";
 import "../global.css";
-import { toastConfig } from "@/components/ui/ToastConfig";
 
 export const linking = {
   prefixes: ["hustleplusmobile://"],
@@ -36,7 +35,7 @@ export default function RootLayout() {
   if (!loaded) {
     return (
       <View className="flex-1 justify-center items-center bg-white">
-        <ActivityIndicator size="large" color="#004B23" />
+        <ActivityIndicator size="large" color="#7964FF" />
       </View>
     );
   }

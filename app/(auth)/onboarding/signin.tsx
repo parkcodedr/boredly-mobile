@@ -1,5 +1,6 @@
 "use client";
 
+import AuthHeader from "@/components/auth/AuthHeader";
 import AppButton from "@/components/ui/AppButton";
 import InputField from "@/components/ui/InputField";
 import { useLogin } from "@/hooks/query-client/useLogin";
@@ -29,7 +30,7 @@ export const loginSchema = z.object({
 });
 export type LoginFormData = z.infer<typeof loginSchema>;
 
-export default function PasswordLoginScreen() {
+export default function Signin() {
   const router = useRouter();
   const { setToken } = useAuthStore();
   const { mutate, isPending } = useLogin();
@@ -44,26 +45,25 @@ export default function PasswordLoginScreen() {
     defaultValues: { email: "", password: "" },
   });
 
-  const [remember, setRemember] = useState(false);
 
   const onSubmit = (data: LoginFormData) => {
     mutate(data, {
       onSuccess: (response) => {
         const token = response?.token;
-        const profile = response?.userProfile;
+        const profile = response?.user?.profile;
         setUser(profile);
 
         if (token?.accessToken) {
           setToken(token);
-          router.replace("/home");
+          router.replace("/(auth)/onboarding/complete");
         }
         Toast.show({
           type: "success",
           text1: "Login successful",
-          text2: "Welcome back to Hustleplus!",
+          text2: "Welcome back to Boredly!",
         });
       },
-      onError: (error) => {
+      onError: (error:unknown) => {
         handleApiError(error, "Login failed. Try again.");
       },
     });
@@ -87,8 +87,12 @@ export default function PasswordLoginScreen() {
     >
       <Animated.View
         entering={FadeIn.delay(100).duration(400)}
-        className="mt-2 p-6"
+        className="mt-2 p-6 justify-center h-screen"
       >
+        <AuthHeader
+          title="Signin"
+          subtitle="Welcome back, signin to continue"
+        />
         <Controller
           control={control}
           name="email"
@@ -123,23 +127,14 @@ export default function PasswordLoginScreen() {
         />
 
         <View className="flex-row justify-between items-center my-4">
-          <Pressable
-            onPress={() => setRemember(!remember)}
-            className="flex-row items-center"
-          >
-            <MaterialCommunityIcons
-              name={remember ? "checkbox-marked" : "checkbox-blank-outline"}
-              size={20}
-              color="#004B23"
-            />
-            <Text className="ml-2 text-sm text-gray-700">Remember me</Text>
-          </Pressable>
+         
           <Pressable onPress={() => router.push("/")}>
             <Text className="text-sm text-[#004B23]">Forgot Password?</Text>
           </Pressable>
         </View>
 
         <AppButton
+        size="lg"
           title="Sign in"
           loading={isPending}
           onPress={handleSubmit(onSubmit)}
