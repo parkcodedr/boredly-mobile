@@ -35,7 +35,7 @@ export default function RootLayout() {
   if (!loaded) {
     return (
       <View className="flex-1 justify-center items-center bg-white">
-        <ActivityIndicator size="large" color="#7964FF" />
+        <ActivityIndicator size="large" color="#4F6EF7" />
       </View>
     );
   }

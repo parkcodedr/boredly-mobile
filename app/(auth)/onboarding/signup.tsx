@@ -126,7 +126,7 @@ export default function Signup() {
         <Text className="mt-6 text-center text-sm text-gray-700">
           Already signedup?{" "}
           <Text
-            className="text-[#7964FF] font-semibold"
+            className="text-[#4F6EF7] font-semibold"
             onPress={() => router.push("/(auth)/onboarding/signin")}
           >
             Signin

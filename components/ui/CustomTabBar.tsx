@@ -47,19 +47,19 @@ export default function CustomTabBar({
               className="items-center justify-center gap-1"
             >
               <View
-                className={`w-10 h-10 rounded-2xl items-center justify-center ${
-                  isFocused ? "bg-[#7964FF]" : "bg-gray-100"
+                className={`w-12 h-12 rounded-2xl items-center justify-center ${
+                  isFocused ? "bg-[#4F6EF7]" : "bg-gray-100"
                 }`}
               >
                 <Ionicons
                   name={iconName}
-                  size={20}
+                  size={24}
                   color={isFocused ? "#fff" : "#4B5563"}
                 />
               </View>
               <Text
-                className={`text-xs ${
-                  isFocused ? "text-[#7964FF]" : "text-gray-500"
+                className={`text-xs font-semibold ${
+                  isFocused ? "text-[#4F6EF7]" : "text-gray-500"
                 }`}
               >
                 {label?.toString()}
