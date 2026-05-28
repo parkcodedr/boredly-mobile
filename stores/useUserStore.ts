@@ -1,16 +1,47 @@
-import { UserProfile } from "@/types/auth";
+
+import { userStorage } from "@/utils/user.storage";
 import { create } from "zustand";
 
+export interface UserProfile {
+  userId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  roles: string[];
+  permissions?: string[];
+  accountId?: string;
+  status?: string;
+}
 
-
-type UserState = {
+interface UserState {
   user: UserProfile | null;
-  setUser: (profile: UserProfile) => void;
-  clearUser: () => void;
-};
+  isHydrated: boolean;
+
+  setUser: (user: UserProfile) => Promise<void>;
+  clearUser: () => Promise<void>;
+  hydrate: () => Promise<void>;
+}
 
 export const useUserStore = create<UserState>((set) => ({
   user: null,
-  setUser: (profile) => set({ user: profile }),
-  clearUser: () => set({ user: null }),
+  isHydrated: false,
+
+  setUser: async (user) => {
+    await userStorage.save(user);
+    set({ user });
+  },
+
+  clearUser: async () => {
+    await userStorage.delete();
+    set({ user: null });
+  },
+
+  hydrate: async () => {
+    try {
+      const user = await userStorage.get();
+      set({ user, isHydrated: true });
+    } catch {
+      set({ isHydrated: true });
+    }
+  },
 }));

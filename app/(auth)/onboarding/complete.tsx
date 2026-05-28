@@ -9,7 +9,7 @@ import { handleApiError } from "@/utils/handleApiError";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import z from "zod";
@@ -132,11 +132,19 @@ export default function CompleteOnboarding() {
         )}
       />
 
-      <AppButton
-        title="Continue"
-        loading={isPending}
-        onPress={handleSubmit(onSubmit)}
-      />
+      <View className="flex justify-end gap-4">
+        <AppButton
+          variant="outline"
+          title="Skip"
+          loading={isPending}
+          onPress={() => router.push("/(tabs)/home")}
+        />
+        <AppButton
+          title="Continue"
+          loading={isPending}
+          onPress={handleSubmit(onSubmit)}
+        />
+      </View>
     </SafeAreaView>
   );
 }

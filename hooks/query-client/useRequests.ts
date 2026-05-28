@@ -3,6 +3,7 @@ import {
   browBoredRequest,
   createBoredRequest,
   getMyActiveRequest,
+  joinBoredRequest,
   rejectJoinRequest,
 } from "@/api/requests.api";
 import {
@@ -51,6 +52,17 @@ export function useRejectJoinRequest() {
   return useMutation({
     mutationFn: (payload: AcceptJoinRequestPayload) =>
       rejectJoinRequest(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["my-request"] });
+      queryClient.invalidateQueries({ queryKey: ["browse-requests"] });
+    },
+  });
+}
+
+export function useJoinBoredRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (requestId: string) => joinBoredRequest(requestId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-request"] });
       queryClient.invalidateQueries({ queryKey: ["browse-requests"] });

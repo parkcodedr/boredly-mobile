@@ -3,6 +3,8 @@
 import { toastConfig } from "@/components/ui/ToastConfig";
 import { useColorScheme } from "@/hooks/use-color-scheme.web";
 import { queryClient } from "@/lib/queryClient";
+import { useAuthStore } from "@/stores/useAuthStore";
+import { useUserStore } from "@/stores/useUserStore";
 import {
   DarkTheme,
   DefaultTheme,
@@ -12,6 +14,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 import Toast from "react-native-toast-message";
 import "../global.css";
@@ -27,10 +30,20 @@ export const linking = {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const hydrate = useAuthStore((s) => s.hydrate);
+  const hydrateUser = useUserStore((s) => s.hydrate);
+  const isHydrated = useAuthStore((s) => s.isHydrated);
 
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
+
+  useEffect(() => {
+    hydrate();
+    hydrateUser();
+  }, []);
+
+  if (!isHydrated) return null;
 
   if (!loaded) {
     return (

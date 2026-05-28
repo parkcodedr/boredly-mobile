@@ -29,3 +29,8 @@ export async function rejectJoinRequest(payload: AcceptJoinRequestPayload) {
   const { data } = await client.post("/bored-requests/reject", payload);
   return data;
 }
+
+export async function joinBoredRequest(requestId: string) {
+  const { data } = await client.post(`/bored-requests/${requestId}/join`);
+  return data;
+}

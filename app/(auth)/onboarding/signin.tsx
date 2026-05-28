@@ -55,7 +55,7 @@ export default function Signin() {
 
         if (token?.accessToken) {
           setToken(token);
-          router.replace("/(auth)/onboarding/complete");
+          router.replace("/(tabs)/home");
         }
         Toast.show({
           type: "success",

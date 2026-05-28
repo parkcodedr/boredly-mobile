@@ -5,6 +5,7 @@ import {
   useAcceptJoinRequest,
   useRejectJoinRequest,
 } from "@/hooks/query-client/useRequests";
+import { router } from "expo-router";
 import { Text, View } from "react-native";
 
 interface Props {
@@ -27,7 +28,14 @@ export function JoinApprovalRow({ requestId, participantId }: Props) {
           size="sm"
           loading={accepting}
           onPress={() =>
-            accept({ requestId, participantUserId: participantId })
+            accept(
+              { requestId, participantUserId: participantId },
+              {
+                onSuccess: (data) => {
+                  router.push(`/chat/${data.sessionId}`);
+                },
+              },
+            )
           }
         />
 
